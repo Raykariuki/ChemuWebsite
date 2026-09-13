@@ -1073,25 +1073,22 @@ nav ul li a:hover {
         0 18px 35px rgba(0, 0, 0, 0.2);
 }
 
+/* =========================================================
+   LETTER MODAL — MOBILE & DESKTOP FIX
+   ========================================================= */
+
 .letter {
-    display: none;
-
     position: fixed;
-
     inset: 0;
-
-    z-index: 2000;
-
-    background:
-        rgba(30, 25, 30, 0.75);
-
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    justify-content: center;
+    width: 100%;
+    height: 100%;
+    display: none;
     align-items: center;
-
-    padding: 20px;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 9999;
+    overflow-y: auto;
 }
 
 .letter.show {
@@ -1100,27 +1097,56 @@ nav ul li a:hover {
 
 .letter-content {
     position: relative;
-
-    width: 100%;
-    max-width: 650px;
-
-    max-height: 85vh;
-
+    width: min(600px, 100%);
+    max-height: 90vh;
     overflow-y: auto;
+    background: #fffdf8;
+    padding: 45px 40px;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    animation: letterOpen 0.4s ease;
+}
 
-    padding: 50px 45px;
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f3e6e6;
+    color: #292129;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+}
 
-    background: #fffdf9;
+.close-button:hover {
+    transform: scale(1.08);
+}
 
-    border-radius: 8px;
+.envelope-icon {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 10px;
+}
 
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.25);
+.letter-content h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-    animation:
-        letterOpen 0.45s ease;
+.letter-content p {
+    margin-bottom: 18px;
+}
 
-    text-align: left;
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
 }
 
 .envelope-icon {
@@ -1655,6 +1681,30 @@ footer {
 
     .custom-cursor {
         display: none;
+    }
+
+}
+@media (max-width: 600px) {
+
+    .letter {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .letter-content {
+        width: 100%;
+        max-height: 92vh;
+        margin: 15px 0;
+        padding: 50px 22px 30px;
+        border-radius: 14px;
+    }
+
+    .close-button {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 25px;
     }
 
 }
