@@ -1722,3 +1722,25 @@ footer {
     }
 
 }
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #f3e6e6;
+    color: #292129;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-button:hover {
+    transform: scale(1.08);
+}

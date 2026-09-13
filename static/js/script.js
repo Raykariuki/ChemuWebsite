@@ -71,34 +71,21 @@ function revealChemu() {
    ========================================================= */
 
 function openLetter() {
-
-    const letter =
-        document.getElementById("letter");
+    const letter = document.getElementById("letter");
 
     if (letter) {
-
         letter.classList.add("show");
-
         document.body.style.overflow = "hidden";
-
     }
-
 }
 
-
 function closeLetter() {
-
-    const letter =
-        document.getElementById("letter");
+    const letter = document.getElementById("letter");
 
     if (letter) {
-
         letter.classList.remove("show");
-
         document.body.style.overflow = "";
-
     }
-
 }
 
 
@@ -222,4 +209,9 @@ document.addEventListener("keydown", (event) => {
 
     }
 
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeLetter();
+    }
 });
