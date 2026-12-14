@@ -1,78 +1,48 @@
 /* =========================================================
-   CHEMU WEBSITE — FINAL JAVASCRIPT
+   CHEMU WEBSITE — INTERACTIVE JAVASCRIPT
    ========================================================= */
 
-
-/* =========================================================
-   NAVIGATION SCROLL EFFECT
-   ========================================================= */
-
+// 1. Navigation Scroll Effect & Back to Top Visibility
 const navbar = document.querySelector("nav");
+const backToTop = document.getElementById("backToTop");
 
 window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
+    if (navbar) {
+        navbar.classList.toggle("scrolled", window.scrollY > 50);
     }
-
+    if (backToTop) {
+        backToTop.classList.toggle("show", window.scrollY > 500);
+    }
 });
 
-
-/* =========================================================
-   MOBILE MENU
-   ========================================================= */
-
+// 2. Mobile Menu Toggle
 function toggleMenu() {
-
     const menu = document.getElementById("nav-menu");
-
-    menu.classList.toggle("show");
-
+    if (menu) menu.classList.toggle("show");
 }
 
-
-const navLinks = document.querySelectorAll("#nav-menu a");
-
-navLinks.forEach(link => {
-
+document.querySelectorAll("#nav-menu a").forEach(link => {
     link.addEventListener("click", () => {
-
-        document
-            .getElementById("nav-menu")
-            .classList.remove("show");
-
+        const menu = document.getElementById("nav-menu");
+        if (menu) menu.classList.remove("show");
     });
-
 });
 
-
-/* =========================================================
-   FUNNY SECTION — SECRET MESSAGE
-   ========================================================= */
-
+// 3. Funny Section — Secret Message Reveal
 function revealChemu() {
+    const secret = document.getElementById("chemus-secret");
+    const btn = document.getElementById("revealBtn");
+    if (!secret) return;
 
-    const secret =
-        document.getElementById("chemus-secret");
-
-    if (secret) {
-
-        secret.classList.toggle("show");
-
+    const isShown = secret.classList.toggle("show");
+    if (btn) {
+        btn.textContent = isShown ? "Hide Secret 🙈" : "One More Thing 👀";
     }
-
 }
 
-
-/* =========================================================
-   LETTER
-   ========================================================= */
-
+// 4. Letter Modal Controls
 function openLetter() {
     const letter = document.getElementById("letter");
-
     if (letter) {
         letter.classList.add("show");
         document.body.style.overflow = "hidden";
@@ -81,137 +51,83 @@ function openLetter() {
 
 function closeLetter() {
     const letter = document.getElementById("letter");
-
     if (letter) {
         letter.classList.remove("show");
         document.body.style.overflow = "";
     }
 }
 
-
-/* =========================================================
-   BACK TO TOP
-   ========================================================= */
-
-const backToTop =
-    document.getElementById("backToTop");
-
-window.addEventListener("scroll", () => {
-
-    if (!backToTop) return;
-
-    if (window.scrollY > 500) {
-
-        backToTop.classList.add("show");
-
-    } else {
-
-        backToTop.classList.remove("show");
-
+function handleBackdropClick(event) {
+    if (event.target.id === "letter") {
+        closeLetter();
     }
-
-});
-
-
-function scrollToTop() {
-
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
-
-    });
-
 }
 
-
-/* =========================================================
-   LOADING SCREEN
-   ========================================================= */
-
-window.addEventListener("load", () => {
-
-    const loader =
-        document.getElementById("loader");
-
-    if (!loader) return;
-
-    setTimeout(() => {
-
-        loader.classList.add("hide");
-
-    }, 800);
-
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeLetter();
+    }
 });
 
+// 5. Smooth Scroll to Top
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-/* =========================================================
-   CUSTOM CURSOR
-   ========================================================= */
+// 6. Loading Screen Dismissal
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    if (!loader) return;
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 650);
+});
 
-const customCursor =
-    document.querySelector(".custom-cursor");
+// 7. Audio Player Pulse Animation Sync
+const audioPlayer = document.getElementById("chemuAudio");
+const musicIcon = document.getElementById("musicIcon");
 
+if (audioPlayer && musicIcon) {
+    audioPlayer.addEventListener("play", () => musicIcon.classList.add("playing"));
+    audioPlayer.addEventListener("pause", () => musicIcon.classList.remove("playing"));
+    audioPlayer.addEventListener("ended", () => musicIcon.classList.remove("playing"));
+}
+
+// 8. Scroll-Triggered Reveal Animations
+const revealElements = document.querySelectorAll(".reveal-on-scroll");
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.15 }
+);
+
+revealElements.forEach((el) => revealObserver.observe(el));
+
+// 9. Custom Cursor (Desktop)
+const customCursor = document.querySelector(".custom-cursor");
 
 if (customCursor) {
-
     document.addEventListener("mousemove", (event) => {
-
-        customCursor.style.left =
-            event.clientX + "px";
-
-        customCursor.style.top =
-            event.clientY + "px";
-
+        customCursor.style.left = event.clientX + "px";
+        customCursor.style.top = event.clientY + "px";
     });
 
+    const interactiveElements = document.querySelectorAll(
+        "a, button, audio, .memory, .reason-card, .funny-card"
+    );
 
-    const interactiveElements =
-        document.querySelectorAll(
-            "a, button, audio, .memory, .reason-card"
-        );
-
-
-    interactiveElements.forEach(element => {
-
+    interactiveElements.forEach((element) => {
         element.addEventListener("mouseenter", () => {
-
-            document.body.classList.add(
-                "cursor-hover"
-            );
-
+            document.body.classList.add("cursor-hover");
         });
-
-
         element.addEventListener("mouseleave", () => {
-
-            document.body.classList.remove(
-                "cursor-hover"
-            );
-
+            document.body.classList.remove("cursor-hover");
         });
-
     });
-
 }
-
-
-/* =========================================================
-   CLOSE LETTER WITH ESCAPE KEY
-   ========================================================= */
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-
-        closeLetter();
-
-    }
-
-});
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        closeLetter();
-    }
-});
